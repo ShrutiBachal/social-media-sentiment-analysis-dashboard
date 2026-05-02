@@ -3,7 +3,8 @@
 import os
 import pandas as pd
 import joblib
-
+import matplotlib.pyplot as plt
+import seaborn as sns
 from src.cleaning import clean_text
 from src.preprocessing import preprocess_text
 from src.feature_engineering import create_vectorizer
@@ -90,6 +91,7 @@ print(classification_report(y_test, y_pred))
 
 print("Confusion Matrix:\n")
 print(confusion_matrix(y_test, y_pred))
+cm = confusion_matrix(y_test, y_pred)
 
 # --------------------------------------------------
 # STEP 8: Save Outputs
@@ -110,6 +112,21 @@ with open("outputs/model_metrics.txt", "w") as f:
     f.write(classification_report(y_test, y_pred))
     f.write("\nConfusion Matrix:\n")
     f.write(str(confusion_matrix(y_test, y_pred)))
+    
+# Plot confusion matrix
+plt.figure(figsize=(6, 4))
+sns.heatmap(cm, annot=True, fmt='d', cmap='Blues',
+            xticklabels=["Negative", "Neutral", "Positive"],
+            yticklabels=["Negative", "Neutral", "Positive"])
+
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.title("Confusion Matrix")
+
+# Save image
+plt.savefig("outputs/confusion_matrix.png")
+
+plt.show()
 
 print("\nAll outputs saved in 'outputs/' folder.")
 print("\nPipeline execution completed successfully 🚀")
