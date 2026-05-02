@@ -1,0 +1,9 @@
+# Python cache files
+__pycache__/
+*.pkl
+
+# Environment variables
+.env
+
+# Virtual environment
+sentiment_analysis_venv/
