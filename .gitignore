@@ -7,3 +7,6 @@ __pycache__/
 
 # Virtual environment
 sentiment_analysis_venv/
+
+# Data
+data/
