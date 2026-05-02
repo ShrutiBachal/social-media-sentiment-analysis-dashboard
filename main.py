@@ -90,3 +90,26 @@ print(classification_report(y_test, y_pred))
 
 print("Confusion Matrix:\n")
 print(confusion_matrix(y_test, y_pred))
+
+# --------------------------------------------------
+# STEP 8: Save Outputs
+# --------------------------------------------------
+os.makedirs("outputs", exist_ok=True)
+
+# Save predictions
+results_df = pd.DataFrame({
+    "Actual": y_test,
+    "Predicted": y_pred
+})
+results_df.to_csv("outputs/predictions.csv", index=False)
+
+# Save metrics
+with open("outputs/model_metrics.txt", "w") as f:
+    f.write(f"Accuracy: {accuracy:.2f}\n\n")
+    f.write("Classification Report:\n")
+    f.write(classification_report(y_test, y_pred))
+    f.write("\nConfusion Matrix:\n")
+    f.write(str(confusion_matrix(y_test, y_pred)))
+
+print("\nAll outputs saved in 'outputs/' folder.")
+print("\nPipeline execution completed successfully 🚀")
