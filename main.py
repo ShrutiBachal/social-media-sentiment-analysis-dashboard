@@ -8,6 +8,7 @@ from src.cleaning import clean_text
 from src.preprocessing import preprocess_text
 from src.feature_engineering import create_vectorizer
 from src.model import train_model
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
 # Path to dataset
 DATA_PATH = "data/raw/social_media_raw.csv"
@@ -73,3 +74,19 @@ joblib.dump(vectorizer, "models/tfidf_vectorizer.pkl")
 print("Training model...")
 model, X_test, y_test = train_model(X, y)
 print("Model trained successfully!\n")
+
+# --------------------------------------------------
+# STEP 7: Prediction & Evaluation
+# --------------------------------------------------
+print("\nEvaluating model...")
+y_pred = model.predict(X_test)
+
+accuracy = accuracy_score(y_test, y_pred)
+
+print(f"\nAccuracy: {accuracy:.2f}\n")
+
+print("Classification Report:\n")
+print(classification_report(y_test, y_pred))
+
+print("Confusion Matrix:\n")
+print(confusion_matrix(y_test, y_pred))
