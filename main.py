@@ -2,9 +2,12 @@
 
 import os
 import pandas as pd
+import joblib
 
 from src.cleaning import clean_text
 from src.preprocessing import preprocess_text
+from src.feature_engineering import create_vectorizer
+from src.model import train_model
 
 # Path to dataset
 DATA_PATH = "data/raw/social_media_raw.csv"
@@ -49,3 +52,24 @@ os.makedirs("data/processed", exist_ok=True)
 df.to_csv("data/processed/social_media_processed.csv", index=False)
 
 print(df.head())
+
+
+# --------------------------------------------------
+# STEP 5: Feature Extraction (TF-IDF)
+# --------------------------------------------------
+print("Applying TF-IDF vectorization...")
+vectorizer = create_vectorizer()
+X = vectorizer.fit_transform(df["processed_text"])
+y = df["sentiment"]
+
+# Save vectorizer
+os.makedirs("models", exist_ok=True)
+joblib.dump(vectorizer, "models/tfidf_vectorizer.pkl")
+
+
+# --------------------------------------------------
+# STEP 6: Model Training
+# --------------------------------------------------
+print("Training model...")
+model, X_test, y_test = train_model(X, y)
+print("Model trained successfully!\n")
